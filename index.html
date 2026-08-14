@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmileCare Dental Clinic | Premium Modern Oral Health</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+  
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="preloader">
+  <div class="loader-container">
+    <p class="loader-title">Loading</p>
+    
+   
+    <div class="svg-circle-wrapper">
+      <svg class="progress-ring" width="220" height="220">
+        <circle class="progress-ring__background" cx="110" cy="110" r="95" stroke-width="14"></circle>
+        <circle class="progress-ring__circle" cx="110" cy="110" r="95" stroke-width="14"></circle>
+      </svg>
+      <div class="progress-text">
+        <span id="percent-val">0</span><span class="percent-sign">%</span>
+      </div>
+    </div>
+
+    <div class="bottom-progress-section">
+      <div class="bottom-bar-track">
+        <div class="bottom-bar-fill"></div>
+      </div>
+      <p class="bottom-text"><span id="bottom-percent">0</span>% Loaded</p>
+    </div>
+
+  </div>
+</div>
+    <div id="loading-screen">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <div class="brand-icon-box">
+                    <i class="fa-solid fa-tooth text-white fs-4"></i>
+                </div>
+                <span class="fw-extrabold brand-text text-dark">Smile<span class="text-primary-color">Care</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 me-lg-2">
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#home">Home</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#about">About</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#services">Services</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#doctors">Doctors</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#gallery">Gallery</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#testimonials">Testimonials</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#faq">FAQ</a></li>
+    <li class="nav-item"><a class="nav-link fw-bold fs-6" href="#contact">Contact</a></li>
+    
+    <li class="nav-item">
+        <a class="nav-link fw-bold fs-6 text-nowrap" href="#appointment">Book Now</a>
+    </li>
+
+    <li class="nav-item ms-lg-1" id="loginBtnNavItem">
+        <button class="btn btn-gradient rounded-pill px-4 py-2 fw-bold text-white d-flex align-items-center justify-content-center" 
+                data-bs-toggle="modal" 
+                data-bs-target="#authModal">
+            <i class="fa-solid fa-user me-2"></i>Login
+        </button>
+    </li>
+
+    <li class="nav-item ms-lg-1 d-none" id="userArea">
+        <div class="dropdown">
+            <button class="btn btn-gradient rounded-pill px-3 py-2 text-white dropdown-toggle fw-bold d-flex align-items-center user-dropdown-btn" 
+                    type="button"
+                    data-bs-toggle="dropdown" 
+                    aria-expanded="false">
+                <i class="fa-solid fa-user me-2"></i>
+                <span id="userName" class="user-name-truncate">User</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 16px;">
+                <li>
+                    <button class="dropdown-item fw-semibold text-danger" id="logoutBtn">
+                        <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </li>
+</ul>
+            </div>
+        </div>
+    </nav>
+
+<section id="home" class="hero-section d-flex align-items-center position-relative overflow-hidden" style="padding-top: 110px !important; padding-bottom: 70px !important;">
+    <div class="hero-bg-overlay"></div>
+    <div class="container position-relative z-2">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1000">
+                <span class="section-badge mb-3 d-inline-block"><i class="fa-solid fa-star text-warning me-2"></i>#1 Rated Dental Clinic</span>
+                <h1 class="hero-title fw-extrabold text-dark mb-4">Transforming Smiles With Advanced & Gentle Precision Care</h1>
+                <p class="hero-subtitle mb-4">Experience high-grade aesthetic dentistry, painless root canals, and structural implants inside a luxury, sterile clinical space.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#appointment" class="btn btn-gradient btn-lg rounded-pill px-5 text-white shadow-lg fw-bold">Book Appointment</a>
+                    
+                    <a href="#contact" class="btn btn-outline-gradient btn-lg rounded-pill px-4 d-flex align-items-center gap-2 fw-bold">
+                        <i class="fa-solid fa-phone-volume"></i> Call Helpline
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center" data-aos="fade-left" data-aos-duration="1000">
+                <div class="hero-card-wrapper position-relative">
+                    <img src="https://i.pinimg.com/736x/78/e2/e2/78e2e2e22ec846b7ac42ee3a7f85a12f.jpg" 
+                         alt="Dentist" 
+                         class="rounded-5 shadow-2xl position-relative z-1 border-white-4 w-100" 
+                         style="height: 500px !important; object-fit: cover !important;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card p-4 rounded-4 shadow-sm bg-white">
+                        <h2 class="fw-extrabold text-gradient display-4 mb-1"><span class="counter" data-target="9800">0</span>+</h2>
+                        <p class="text-dark mb-0 fw-bold fs-6">Happy Patients</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card p-4 rounded-4 shadow-sm bg-white">
+                        <h2 class="fw-extrabold text-gradient display-4 mb-1"><span class="counter" data-target="18">0</span>+</h2>
+                        <p class="text-dark mb-0 fw-bold fs-6">Years Experience</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card p-4 rounded-4 shadow-sm bg-white">
+                        <h2 class="fw-extrabold text-gradient display-4 mb-1"><span class="counter" data-target="35">0</span>+</h2>
+                        <p class="text-dark mb-0 fw-bold fs-6">Awards Won</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card p-4 rounded-4 shadow-sm bg-white">
+                        <h2 class="fw-extrabold text-gradient display-4 mb-1"><span class="counter" data-target="8">0</span></h2>
+                        <p class="text-dark mb-0 fw-bold fs-6">Expert Dentists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <section id="about" class="py-6 bg-white">
+        <div class="section-overlay"></div>
+        <div class="container position-relative z-2 py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+
+    <img
+        src="https://i.pinimg.com/1200x/91/10/ed/9110edae9e85105d3b9fc16d07d18337.jpg"
+        class="about-main-image shadow-lg"
+        alt="Dental Clinic">
+
+</div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <span class="section-badge mb-2 d-inline-block">About Our Clinic</span>
+                    <h2 class="section-title text-dark mb-4">Dedicated To Exceptional Dental Excellence & Comfort</h2>
+                    <p class="section-desc mb-4">Welcome to SmileCare Clinic. We merge modern clinical techniques with compassionate care. Our specialists ensure a painless experience tailored to your precise oral hygiene requirements.</p>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-white shadow-sm border-left-accent">
+                                <div class="bg-primary-subtle text-primary p-2 rounded-circle"><i class="fa-solid fa-microscope fs-5"></i></div>
+                                <h6 class="mb-0 fw-bold text-dark fs-6">3D Digital Imaging</h6>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-white shadow-sm border-left-accent">
+                                <div class="bg-primary-subtle text-primary p-2 rounded-circle"><i class="fa-solid fa-user-doctor fs-5"></i></div>
+                                <h6 class="mb-0 fw-bold text-dark fs-6">Certified Surgeons</h6>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-white shadow-sm border-left-accent">
+                                <div class="bg-primary-subtle text-primary p-2 rounded-circle"><i class="fa-solid fa-wand-magic-sparkles fs-5"></i></div>
+                                <h6 class="mb-0 fw-bold text-dark fs-6">Laser Cleaning</h6>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-white shadow-sm border-left-accent">
+                                <div class="bg-primary-subtle text-primary p-2 rounded-circle"><i class="fa-solid fa-truck-medical fs-5"></i></div>
+                                <h6 class="mb-0 fw-bold text-dark fs-6">24/7 Helpline</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#services" class="btn btn-gradient rounded-pill px-5 py-3 text-white fw-bold shadow-md">Explore All Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="services" class="py-6 bg-light-gradient">
+        <div class="container py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up">
+                <span class="section-badge mb-2 d-inline-block">Our Services</span>
+                <h2 class="section-title text-dark">Comprehensive & Specialty Dental Care</h2>
+                <p class="section-desc">We deliver safe, cutting-edge oral healthcare utilizing state-of-the-art diagnostic and cosmetic procedures.</p>
+            </div>
+            <div class="row g-4">
+            
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card service-card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="service-icon-box bg-gradient text-white rounded-4 p-3 mb-4 fs-3"><i class="fa-solid fa-tooth"></i></div>
+                        <h4 class="fw-bold text-dark mb-3">Ultrasonic Cleaning</h4>
+                        <p class="text-muted mb-4 fs-6">Deep scaling, stain removal, and polishing to protect gums and brighten your smile natural radiance.</p>
+                        <a href="#appointment" class="text-primary-color fw-bold text-decoration-none d-flex align-items-center gap-2 mt-auto fs-6">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+        
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card service-card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="service-icon-box bg-gradient text-white rounded-4 p-3 mb-4 fs-3"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h4 class="fw-bold text-dark mb-3">Laser Teeth Whitening</h4>
+                        <p class="text-muted mb-4 fs-6">Advanced dental bleaching technology lifting stubborn yellow tones in a single painless 45-minute session.</p>
+                        <a href="#appointment" class="text-primary-color fw-bold text-decoration-none d-flex align-items-center gap-2 mt-auto fs-6">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+        
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card service-card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="service-icon-box bg-gradient text-white rounded-4 p-3 mb-4 fs-3"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4 class="fw-bold text-dark mb-3">Titanium Implants</h4>
+                        <p class="text-muted mb-4 fs-6">Permanent structural root replacements designed to rebuild full chewing power and natural tooth shape.</p>
+                        <a href="#appointment" class="text-primary-color fw-bold text-decoration-none d-flex align-items-center gap-2 mt-auto fs-6">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+        
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card service-card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="service-icon-box bg-gradient text-white rounded-4 p-3 mb-4 fs-3"><i class="fa-solid fa-stethoscope"></i></div>
+                        <h4 class="fw-bold text-dark mb-3">Root Canal Therapy</h4>
+                        <p class="text-muted mb-4 fs-6">Micro-endodontic treatment removing internal nerve infections painlessly and saving natural teeth structure.</p>
+                        <a href="#appointment" class="text-primary-color fw-bold text-decoration-none d-flex align-items-center gap-2 mt-auto fs-6">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+         
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card service-card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="service-icon-box bg-gradient text-white rounded-4 p-3 mb-4 fs-3"><i class="fa-solid fa-face-grin-beam"></i></div>
+                        <h4 class="fw-bold text-dark mb-3">Invisalign & Braces</h4>
+                        <p class="text-muted mb-4 fs-6">Clear invisible aligners and metallic braces engineered for perfect jaw alignment and overcrowding fix.</p>
+                        <a href="#appointment" class="text-primary-color fw-bold text-decoration-none d-flex align-items-center gap-2 mt-auto fs-6">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+         
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card service-card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="service-icon-box bg-gradient text-white rounded-4 p-3 mb-4 fs-3"><i class="fa-solid fa-gem"></i></div>
+                        <h4 class="fw-bold text-dark mb-3">Porcelain Veneers</h4>
+                        <p class="text-muted mb-4 fs-6">Hollywood smile transformations custom crafting ultrathin porcelain shells for pristine symmetry.</p>
+                        <a href="#appointment" class="text-primary-color fw-bold text-decoration-none d-flex align-items-center gap-2 mt-auto fs-6">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="py-6 bg-white">
+    <div class="container py-5">
+
+        <div class="text-center mx-auto mb-5" style="max-width:700px;" data-aos="fade-up">
+            <span class="section-badge mb-3 d-inline-block">
+                Before & After
+            </span>
+
+            <h2 class="section-title text-dark">
+                Real Patient Transformations
+            </h2>
+
+            <p class="section-desc">
+                Compare the results using our interactive slider and see the difference achieved by our expert dental treatments.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="ba-slider">
+
+                    <img src="https://i.pinimg.com/1200x/41/13/2e/41132e7fc5e0b50b5fbaedaf5705c3a6.jpg"
+                        class="ba-image after-img"
+                        alt="After Treatment">
+
+                    <div class="ba-before-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/54/01/14/540114fc4898eaf855f2989351f888d8.jpg"
+                            class="ba-image before-img"
+                            alt="Before Treatment">
+
+                    </div>
+
+                    <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="50"
+                        class="ba-range-slider"
+                        id="baSlider">
+
+                    <div class="ba-slider-handle" id="baHandle">
+                        <i class="fa-solid fa-arrows-left-right text-primary-color"></i>
+                    </div>
+
+                    <span class="badge bg-secondary position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
+                        Before
+                    </span>
+
+                    <span class="badge bg-success position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">
+                        After
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="doctors" class="py-6 bg-light">
+    <div class="container py-5">
+
+        <div class="text-center mx-auto mb-5" style="max-width:700px;" data-aos="fade-up">
+            <span class="section-badge mb-3 d-inline-block">
+                Our Specialists
+            </span>
+
+            <h2 class="section-title text-dark">
+                Meet Our Expert Dentists
+            </h2>
+
+            <p class="section-desc">
+                Our experienced team combines advanced technology with compassionate care to create healthy and confident smiles.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+          
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/1200x/28/5b/92/285b926543910d790975aa5d1826a1c0.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr. Noor Ul Hira</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Chief Orthodontist
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            14+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+
+           
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/26/67/8c/26678ce377dda2b879e717b5dc1c4119.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr. Azaan</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Implant Specialist
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            16+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+          
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/c8/c5/08/c8c508e4c71c62ff3fb291a9cebbd525.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr.Aqsa</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Pediatric Dentist
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            10+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+         
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/1200x/54/0a/82/540a8268115c5c900e6d01301ed057bd.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr.Zikria Rehman</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Cosmetic Specialist
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            12+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+                    
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/f6/2c/11/f62c116bfd0b09b4006070c8ad37322b.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr.Salar</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Endodontic Expert
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            9+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+       
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="500">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/ed/3f/1d/ed3f1d10fe7780ed011f4131c36d599e.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr.Zeeshan Ali</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Maxillofacial Surgeon
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            15+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+         
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="600">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/b0/b4/41/b0b44131afc0de0e83cdd34cc7734df1.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr.Gul E Rana</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Periodontist
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            11+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="700">
+
+                <div class="doctor-card h-100">
+
+                    <div class="doctor-img-wrapper">
+
+                        <img src="https://i.pinimg.com/736x/34/6b/ef/346befa90450c7c065a18b630ea38b6c.jpg">
+
+                        <div class="social-overlay">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+
+                    </div>
+
+                    <div class="p-4 text-center">
+
+                        <h4>Dr. Hassan Ali</h4>
+
+                        <p class="text-primary-color fw-semibold">
+                            Restorative Specialist
+                        </p>
+
+                        <span class="badge rounded-pill bg-light border text-dark px-3 py-2">
+                            13+ Years Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <section id="gallery" class="py-6 bg-white">
+        <div class="container py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up">
+                <span class="section-badge mb-2 d-inline-block">Clinic Tour</span>
+                <h2 class="section-title text-dark">Explore Our Modern & Sterile Facility</h2>
+                <p class="section-desc">Take a tour inside our luxury dental suites, diagnostic centers, and sterilizing units.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/fd/b0/5b/fdb05be7a84dd0a98c4894465f6de364.jpg" alt="Treatment Suite" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Treatment Suite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/7a/dd/dc/7adddc214b654108e1c890648d1d1b7f.jpg" alt="Executive Lounge"class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Executive Lounge</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/14/f9/00/14f90003cd7768aaddf2bf5564f02d12.jpg" alt="Laser Surgery Unit" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Laser Surgery Unit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/13/6b/2e/136b2e7cbfdb26dd7ea968fdf34f7a2f.jpg" alt="3D Dental Scanner" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>3D Dental Scanner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/90/eb/85/90eb85f788d60fac6359db95d3139f84.jpg" alt="Sterilization Station" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Sterilization Station</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/b7/08/eb/b708eb69be327a577fd0352b914a43cf.jpg" alt="Pediatric Suite" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Pediatric Suite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="700">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/1200x/cc/19/95/cc1995d6f918a3b30479023c42381f65.jpg" alt="Consultation Room" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Consultation Desk</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="800">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/736x/d5/d2/f7/d5d2f7464b38c67337251a10dabbce32.jpg" alt="Recovery Bay" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>Patient Recovery Bay</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="900">
+                    <div class="gallery-item rounded-5 overflow-hidden shadow-md position-relative">
+                        <img src="https://i.pinimg.com/736x/9b/7b/47/9b7b473376e516681ecc99fd07700819.jpg" alt="Pharmacy Corner" class="w-100 h-100">
+                        <div class="gallery-overlay d-flex align-items-center justify-content-center">
+                            <span class="text-white fw-bold fs-5"><i class="fa-solid fa-expand me-2"></i>In-House Dental Pharmacy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-6 bg-white">
+        <div class="section-overlay"></div>
+        <div class="container position-relative z-2 py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up">
+                <span class="section-badge mb-2 d-inline-block">Testimonials</span>
+                <h2 class="section-title text-dark">What Our Patients Say</h2>
+                <p class="section-desc">Real stories shared by patients who experienced our gentle care.</p>
+            </div>
+            
+            <div class="swiper testimonialSwiper pb-5" data-aos="fade-up">
+                <div class="swiper-wrapper">
+           
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Absolute best dental experience! The root canal procedure was completely painless, and Dr. Sarah made me feel totally relaxed."</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Kim Aqsa</h6>
+                                    <small class="text-primary-color fw-semibold">UI/UX Designer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+           
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Got full dental implants done by Dr. Michael. Precision was unbelievable, and my smile feels 100% natural!"</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Muhammad</h6>
+                                    <small class="text-primary-color fw-semibold">Software Architect</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Very clean environment, advanced diagnostic screens, and warm reception. Highly recommended clinic!"</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Zainab</h6>
+                                    <small class="text-primary-color fw-semibold">Marketing Lead</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+           
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Laser whitening gave me instant results in 45 mins before my wedding! Simply amazing team."</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Maria Ali</h6>
+                                    <small class="text-primary-color fw-semibold">Fashion Stylist</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+             
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"My kids love Dr. Emily! She handled their pediatric dental checkups with so much fun and zero fear."</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Abu Baker</h6>
+                                    <small class="text-primary-color fw-semibold">Entrepreneur</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+             
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Clear aligners worked wonders for my teeth crowding within 10 months. Best decision ever!"</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Abiha Khan</h6>
+                                    <small class="text-primary-color fw-semibold">Banker</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Emergency midnight response saved my severe wisdom tooth agony. Forever grateful!"</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Tariq Mahmood</h6>
+                                    <small class="text-primary-color fw-semibold">Civil Engineer</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Porcelain veneers look so natural! Everyone compliments my smile nowadays."</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Rufidah</h6>
+                                    <small class="text-primary-color fw-semibold">Content Creator</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"Affordable payment plans for implants and superb hygienic standards!"</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Zain Hassan</h6>
+                                    <small class="text-primary-color fw-semibold">Finance Director</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+              
+                    <div class="swiper-slide">
+                        <div class="card border-0 shadow-md rounded-5 p-4 bg-white h-100">
+                            <div class="text-warning fs-5 mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-dark mb-4 fst-italic fs-6">"From front desk booking to surgery, everything felt like a 5-star hotel experience!"</p>
+                            <div class="d-flex align-items-center gap-3 mt-auto">
+                                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=100" alt="Patient" class="rounded-circle" width="55" height="55">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-0 fs-6">Maria Hassan</h6>
+                                    <small class="text-primary-color fw-semibold">Consultant</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+   <section id="faq" class="py-6 bg-light">
+        <div class="container py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up">
+                <span class="section-badge mb-2 d-inline-block">Support Hub</span>
+                <h2 class="section-title text-dark">Frequently Asked Questions (10 FAQs)</h2>
+                <p class="section-desc">Clear answers regarding treatments, insurance direct billing, and post-surgery care.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="fade-up">
+                    <div class="accordion custom-accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    1. Do you accept direct health insurance billing?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Yes, we partner with all major health insurance providers. Our reception desk handles claims processing directly.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    2. How long does a laser whitening session take?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Our laser whitening procedure takes roughly 45 minutes and guarantees 6-8 shades brighter teeth immediately.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    3. Are root canal treatments painful?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Not at all! We use computerized micro-anesthesia techniques ensuring a completely pain-free therapy session.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    4. How do I schedule an emergency same-day visit?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    You can directly call our 24/7 hotline helpline (0305 8139998) for immediate emergency slot reservation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    5. What is the durability of titanium dental implants?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Titanium implants are engineered to last a lifetime with standard oral hygiene and regular dental checkups.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    6. Are clear aligners better than traditional braces?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Clear aligners are virtually invisible, removable for eating, and offer equal alignment speed for most cases.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                    7. How often should I get professional teeth cleaning?
+                                </button>
+                            </h2>
+                            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Dental associations recommend professional cleaning every 6 months to prevent plaque accumulation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                    8. What precautions should I take after wisdom tooth extraction?
+                                </button>
+                            </h2>
+                            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Avoid straws, stick to soft cold foods for 24 hours, and follow our prescribed antibiotic dosage routine.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                                    9. Do you offer flexible monthly payment plans?
+                                </button>
+                            </h2>
+                            <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Yes! We provide 0% interest monthly installment packages for major orthodontic and implant procedures.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-3 fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                                    10. At what age should my child first visit a dentist?
+                                </button>
+                            </h2>
+                            <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted fs-6">
+                                    Children should have their initial pediatric dental evaluation around their first birthday or first tooth appearance.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="appointment" class="py-6 bg-light-gradient position-relative">
+
+    <div class="container py-4">
+
+     
+        <div class="text-center mx-auto mb-5" style="max-width:700px;" data-aos="fade-up">
+      
+
+            <h2 class="section-title text-dark">
+                Schedule Your Premium Dental Consultation
+            </h2>
+
+            <p class="section-desc">
+                Reserve your appointment online in less than a minute. Our dental coordinator will confirm your booking shortly.
+            </p>
+        </div>
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5" data-aos="fade-right">
+
+                <div class="d-flex align-items-center gap-3 p-4 rounded-4 bg-white shadow-sm border-left-accent mb-4">
+
+                    <div class="bg-primary-subtle text-primary rounded-circle p-3 fs-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold mb-1">
+                            Working Schedule
+                        </h6>
+
+                        <p class="text-muted mb-0">
+                            Monday – Saturday <br>
+                            9:00 AM – 8:00 PM
+                        </p>
+                    </div>
+
+                </div>
+                <div class="d-flex align-items-center gap-3 p-4 rounded-4 bg-white shadow-sm border-left-accent mb-4">
+
+                    <div class="bg-primary-subtle text-primary rounded-circle p-3 fs-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold mb-1">
+                            Clinic Address
+                        </h6>
+
+                        <p class="text-muted mb-0">
+                            Jawad Colony, Narowal, Punjab
+                        </p>
+                    </div>
+
+                </div>
+                <div class="d-flex align-items-center gap-3 p-4 rounded-4 bg-white shadow-sm border-left-accent">
+
+                    <div class="bg-primary-subtle text-primary rounded-circle p-3 fs-4">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold mb-1">
+                            Call Anytime
+                        </h6>
+
+                        <p class="text-muted mb-0">
+                            0305 8139998
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-7" data-aos="fade-left">
+
+                <div class="card border-0 rounded-5 shadow-lg p-4 p-lg-5">
+
+                    <div id="successCard" class="success-card d-none text-center py-5">
+
+                        <div class="bg-success-subtle text-success rounded-circle d-inline-flex justify-content-center align-items-center mb-4"
+                             style="width:90px;height:90px;">
+
+                            <i class="fa-solid fa-circle-check fs-1"></i>
+
+                        </div>
+
+                        <h3 class="fw-bold">
+                            Appointment Scheduled!
+                        </h3>
+
+                        <p class="text-muted mb-4">
+                            Thank you for choosing SmileCare Clinic.
+                        </p>
+
+                        <button id="resetFormBtn"
+                                class="btn btn-gradient rounded-pill px-4 text-white">
+                            Book Another Slot
+                        </button>
+
+                    </div>
+
+
+                    <form id="appointmentForm">
+
+                        <h3 class="fw-bold mb-4">
+                            Reservation Details
+                        </h3>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control rounded-pill py-3 px-4"
+                                placeholder="Enter your name"
+                                required>
+
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control rounded-pill py-3 px-4"
+                                    placeholder="Enter your Email">
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Phone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    class="form-control rounded-pill py-3 px-4"
+                                    placeholder="Enter your phone">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Procedure
+                                </label>
+
+                                <select class="form-select rounded-pill py-3 px-4">
+
+                                    <option>Choose procedure</option>
+
+                                    <option>Ultrasonic Cleaning</option>
+
+                                    <option>Laser Whitening</option>
+
+                                    <option>Dental Implants</option>
+
+                                    <option>Root Canal</option>
+
+                                    <option>Braces</option>
+
+                                    <option>Veneers</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Preferred Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control rounded-pill py-3 px-4">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Additional Notes
+                            </label>
+
+                            <textarea
+                                rows="4"
+                                class="form-control rounded-4 p-3"
+                                placeholder="Write here..."></textarea>
+
+                        </div>
+
+                        <button
+                            class="btn btn-gradient w-100 rounded-pill py-3 fw-bold">
+
+                            Confirm Booking Request
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    
+   <section id="contact" class="py-6 bg-white">
+        <div class="container py-4">
+            <div class="text-center mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up">
+                <span class="section-badge mb-2 d-inline-block">Get In Touch</span>
+                <h2 class="section-title text-dark">Visit Our Clinic Location</h2>
+                <p class="section-desc">Connect with us directly or drop by our executive clinical suites.</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="card border-0 shadow-md rounded-5 p-4 h-100 bg-white">
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-5"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1 fs-6">Clinic Address</h6>
+                                <p class="text-muted mb-0 small">Jawad Colony Narowal, Punjab</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-5"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1 fs-6">Phone Helplines</h6>
+                                <p class="text-muted mb-0 small">0305 8139998 / 0302 7880081</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="bg-primary-subtle text-primary p-3 rounded-circle fs-5"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1 fs-6">Email Support</h6>
+                                <p class="text-muted mb-0 small">kimaqsa763@gmail.com</p>
+                            </div>
+                        </div>
+                        <h6 class="fw-bold text-dark mt-2 mb-3">Connect Socially</h6>
+                        <div class="d-flex gap-2">
+                            <a href="#" class="btn btn-outline-gradient btn-sm rounded-circle p-2" style="width: 42px; height: 42px;"><i class="fa-brands fa-facebook-f fs-5"></i></a>
+                            <a href="#" class="btn btn-outline-gradient btn-sm rounded-circle p-2" style="width: 42px; height: 42px;"><i class="fa-brands fa-twitter fs-5"></i></a>
+                            <a href="#" class="btn btn-outline-gradient btn-sm rounded-circle p-2" style="width: 42px; height: 42px;"><i class="fa-brands fa-instagram fs-5"></i></a>
+                            <a href="#" class="btn btn-outline-gradient btn-sm rounded-circle p-2" style="width: 42px; height: 42px;"><i class="fa-brands fa-linkedin-in fs-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="card border-0 shadow-md rounded-5 overflow-hidden h-100 bg-white">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.189389178125!2d74.8723!3d32.1023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDA2JzA4LjMiTiA3NMK1NTInMjAuMyJF!5e0!3m2!1sen!2spk!4v1625000000000!5m2!1sen!2spk" width="100%" height="100%" style="border:0; min-height: 380px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<footer class="footer-section pt-5 pb-4">
+    <div class="container">
+        <div class="row gy-4">
+            
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="brand-icon-box me-3">
+                        <i class="fa-solid fa-tooth text-white fs-4"></i>
+                    </div>
+                    <h2 class="mb-0 fw-bold text-white">
+                        Smile<span class="text-primary-color">Care</span>
+                    </h2>
+                </div>
+                <p class="footer-text">
+                    We provide world-class dental treatments using advanced
+                    technology, experienced specialists and a comfortable
+                    patient experience.
+                </p>
+                <div class="footer-social mt-3">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h5 class="footer-title">Quick Links</h5>
+                <ul class="footer-links list-unstyled">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h5 class="footer-title">Our Services</h5>
+                <ul class="footer-links list-unstyled">
+                    <li>Teeth Whitening</li>
+                    <li>Dental Implants</li>
+                    <li>Root Canal</li>
+                    <li>Orthodontics</li>
+                    <li>Dental Surgery</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3">
+                <h5 class="footer-title">Contact</h5>
+                <p class="footer-contact mb-2">
+                    <i class="fa-solid fa-location-dot me-2"></i> Jawad Colony Narowal, Punjab
+                </p>
+                <p class="footer-contact mb-2">
+                    <i class="fa-solid fa-phone me-2"></i> 0305 8139998
+                </p>
+                <p class="footer-contact mb-2">
+                    <i class="fa-solid fa-envelope me-2"></i> kimaqsa763@gmail.com
+                </p>
+                <p class="footer-contact mb-0">
+                    <i class="fa-solid fa-clock me-2"></i> Mon - Sat : 9 AM - 8 PM
+                </p>
+            </div>
+        </div>
+
+        <hr class="footer-line my-3">
+
+        <div class="text-center">
+            <p class="mb-0 footer-copy">
+                © 2026 SmileCare. All Rights Reserved by Aqsa Sanaullah.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg auth-modal">
+
+            <div class="modal-body p-4 p-md-5">
+
+                <ul class="nav nav-pills nav-justified mb-4 gap-1">
+
+                    <li class="nav-item">
+                        <button class="nav-link active fw-semibold" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-pane" type="button">
+                            User Login
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link fw-semibold" id="register-tab" data-bs-toggle="pill" data-bs-target="#register-pane" type="button">
+                            Register
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link fw-semibold text-danger" id="admin-tab" data-bs-toggle="pill" data-bs-target="#admin-pane" type="button">
+                            <i class="fa-solid fa-lock me-1"></i> Admin
+                        </button>
+                    </li>
+
+                </ul>
+
+                <div class="tab-content">
+
+<div class="tab-pane fade show active" id="login-pane">
+    <h3 class="fw-bold text-center mb-2">Welcome Back</h3>
+    <p class="text-center text-muted mb-4">Login to continue as Patient</p>
+
+    <form id="loginForm">
+        <div class="mb-3">
+            <input id="loginEmail" type="email" class="form-control py-3" placeholder="Email Address" required>
+        </div>
+        <div class="mb-3">
+            <input id="loginPassword" type="password" class="form-control py-3" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn btn-gradient w-100 py-3 text-white fw-bold">Login</button>
+    </form>
+
+    <div class="text-center mt-4 text-muted">
+        Don't have an account?
+        <a href="#register-pane" id="goRegister" data-bs-toggle="pill" class="fw-bold text-decoration-none auth-switch-link">Register</a>
+    </div>
+</div>
+
+<div class="tab-pane fade" id="register-pane">
+    <h3 class="fw-bold text-center mb-2">Create Account</h3>
+    <p class="text-center text-muted mb-4">Register your account</p>
+
+    <form id="registerForm">
+        <div class="mb-3">
+            <input id="registerName" type="text" class="form-control py-3" placeholder="Full Name" required>
+        </div>
+        <div class="mb-3">
+            <input id="registerEmail" type="email" class="form-control py-3" placeholder="Email Address" required>
+        </div>
+        <div class="mb-3">
+            <input id="registerPassword" type="password" class="form-control py-3" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn btn-gradient w-100 py-3 text-white fw-bold">Register</button>
+    </form>
+
+    <div class="text-center mt-4 text-muted">
+        Already have an account?
+        <a href="#login-pane" id="goLogin" data-bs-toggle="pill" class="fw-bold text-decoration-none auth-switch-link">Login</a>
+    </div>
+</div>
+                   
+                    <div class="tab-pane fade" id="admin-pane">
+                        <h3 class="fw-bold text-center mb-2" style="color: #00897b;">Admin Portal</h3>
+                        <p class="text-center text-muted mb-4">Enter master password for dashboard access</p>
+
+                        <form id="adminLoginForm">
+                            <div class="mb-3">
+                                <input id="adminEmail" type="email" class="form-control py-3" placeholder="Admin Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <input id="adminPassword" type="password" class="form-control py-3" placeholder="Secret Key" required>
+                            </div>
+                            
+                            <div id="adminErrorMsg" class="alert alert-danger d-none py-2 text-center small mb-3">
+                                Access Denied! Invalid Admin Credentials.
+                            </div>
+
+                            <button type="submit" class="btn btn-gradient w-100 py-3 text-white fw-bold">
+                                Access Dashboard
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+  
+    <button id="backToTop" class="btn btn-gradient rounded-circle shadow-lg text-white"><i class="fa-solid fa-arrow-up fs-5"></i></button>
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
